@@ -20,18 +20,18 @@ VENDORS: List[Dict[str, Any]] = [
 ]
 
 EMPLOYEES: List[Dict[str, Any]] = [
-    {"id": "E01", "name": "Alice Vance", "login_anomalies_count": 0, "access_violations_count": 0, "operational_errors_rate": 0.02, "exfiltration_triggers_count": 0},
-    {"id": "E02", "name": "Bob Thorne", "login_anomalies_count": 3, "access_violations_count": 1, "operational_errors_rate": 0.12, "exfiltration_triggers_count": 1},
-    {"id": "E03", "name": "Charlie Miller", "login_anomalies_count": 8, "access_violations_count": 4, "operational_errors_rate": 0.28, "exfiltration_triggers_count": 3},
-    {"id": "E04", "name": "Diana Prince", "login_anomalies_count": 1, "access_violations_count": 0, "operational_errors_rate": 0.05, "exfiltration_triggers_count": 0},
-    {"id": "E05", "name": "Ethan Hunt", "login_anomalies_count": 12, "access_violations_count": 7, "operational_errors_rate": 0.45, "exfiltration_triggers_count": 6},
-    {"id": "E06", "name": "Fiona Gallagher", "login_anomalies_count": 4, "access_violations_count": 2, "operational_errors_rate": 0.15, "exfiltration_triggers_count": 1},
-    {"id": "E07", "name": "George Smith", "login_anomalies_count": 0, "access_violations_count": 0, "operational_errors_rate": 0.04, "exfiltration_triggers_count": 0},
-    {"id": "E08", "name": "Hannah Abbott", "login_anomalies_count": 2, "access_violations_count": 1, "operational_errors_rate": 0.08, "exfiltration_triggers_count": 0},
-    {"id": "E09", "name": "Ian Malcolm", "login_anomalies_count": 7, "access_violations_count": 3, "operational_errors_rate": 0.22, "exfiltration_triggers_count": 2},
-    {"id": "E10", "name": "Julia Roberts", "login_anomalies_count": 1, "access_violations_count": 0, "operational_errors_rate": 0.03, "exfiltration_triggers_count": 0},
-    {"id": "E11", "name": "Kevin Bacon", "login_anomalies_count": 5, "access_violations_count": 2, "operational_errors_rate": 0.18, "exfiltration_triggers_count": 2},
-    {"id": "E12", "name": "Laura Croft", "login_anomalies_count": 9, "access_violations_count": 5, "operational_errors_rate": 0.35, "exfiltration_triggers_count": 4}
+    {"id": "E01", "name": "Alice Vance", "login_anomalies_count": 0, "access_violations_count": 0, "operational_errors_rate": 0.02, "exfiltration_triggers_count": 0, "relative_sales_same_address_count": 0},
+    {"id": "E02", "name": "Bob Thorne", "login_anomalies_count": 3, "access_violations_count": 1, "operational_errors_rate": 0.12, "exfiltration_triggers_count": 1, "relative_sales_same_address_count": 1},
+    {"id": "E03", "name": "Charlie Miller", "login_anomalies_count": 8, "access_violations_count": 4, "operational_errors_rate": 0.28, "exfiltration_triggers_count": 3, "relative_sales_same_address_count": 3},
+    {"id": "E04", "name": "Diana Prince", "login_anomalies_count": 1, "access_violations_count": 0, "operational_errors_rate": 0.05, "exfiltration_triggers_count": 0, "relative_sales_same_address_count": 0},
+    {"id": "E05", "name": "Ethan Hunt", "login_anomalies_count": 12, "access_violations_count": 7, "operational_errors_rate": 0.45, "exfiltration_triggers_count": 6, "relative_sales_same_address_count": 5},
+    {"id": "E06", "name": "Fiona Gallagher", "login_anomalies_count": 4, "access_violations_count": 2, "operational_errors_rate": 0.15, "exfiltration_triggers_count": 1, "relative_sales_same_address_count": 2},
+    {"id": "E07", "name": "George Smith", "login_anomalies_count": 0, "access_violations_count": 0, "operational_errors_rate": 0.04, "exfiltration_triggers_count": 0, "relative_sales_same_address_count": 0},
+    {"id": "E08", "name": "Hannah Abbott", "login_anomalies_count": 2, "access_violations_count": 1, "operational_errors_rate": 0.08, "exfiltration_triggers_count": 0, "relative_sales_same_address_count": 0},
+    {"id": "E09", "name": "Ian Malcolm", "login_anomalies_count": 7, "access_violations_count": 3, "operational_errors_rate": 0.22, "exfiltration_triggers_count": 2, "relative_sales_same_address_count": 2},
+    {"id": "E10", "name": "Julia Roberts", "login_anomalies_count": 1, "access_violations_count": 0, "operational_errors_rate": 0.03, "exfiltration_triggers_count": 0, "relative_sales_same_address_count": 0},
+    {"id": "E11", "name": "Kevin Bacon", "login_anomalies_count": 5, "access_violations_count": 2, "operational_errors_rate": 0.18, "exfiltration_triggers_count": 2, "relative_sales_same_address_count": 1},
+    {"id": "E12", "name": "Laura Croft", "login_anomalies_count": 9, "access_violations_count": 5, "operational_errors_rate": 0.35, "exfiltration_triggers_count": 4, "relative_sales_same_address_count": 4}
 ]
 
 TRANSACTIONS: List[Dict[str, Any]] = [
@@ -161,6 +161,17 @@ ACTIVE_RULES: Dict[str, Dict[str, Any]] = {
         "parameters": {"max_value": 100.0},
         "is_active": True
     },
+    "internal_fraud_relative_sale": {
+        "id": "internal_fraud_relative_sale",
+        "domain": "internal",
+        "name": "Employee Sales to Relatives (Same Address)",
+        "description": "Flags insider fraud when products are sold to relatives at the employee's residential address",
+        "rule_type": "count_multiplier",
+        "field": "relative_sales_same_address_count",
+        "weight": 18.0,
+        "parameters": {"max_value": 100.0},
+        "is_active": True
+    },
     
     # AML Rules
     "velocity_breach": {
@@ -257,7 +268,7 @@ def simulate_live_event() -> Dict[str, Any]:
             
     elif domain == "internal":
         employee = random.choice(EMPLOYEES)
-        change_type = random.choice(["access", "login", "exfil"])
+        change_type = random.choice(["access", "login", "exfil", "relative_sale"])
         if change_type == "access":
             employee["access_violations_count"] += 1
             msg = f"ALERT: Access Violation: Employee {employee['id']} ({employee['name']}) attempted querying restricted database schema."
@@ -265,6 +276,10 @@ def simulate_live_event() -> Dict[str, Any]:
         elif change_type == "exfil":
             employee["exfiltration_triggers_count"] += 2
             msg = f"CRITICAL: Exfiltration trigger: Large data sync from USB device detected on terminal E-{employee['id']} ({employee['name']})."
+            severity = "CRITICAL"
+        elif change_type == "relative_sale":
+            employee["relative_sales_same_address_count"] = employee.get("relative_sales_same_address_count", 0) + 1
+            msg = f"CRITICAL: Internal Fraud Alert: Employee {employee['id']} ({employee['name']}) logged a sales transaction to a relative residing at the same residential address."
             severity = "CRITICAL"
         else:
             employee["login_anomalies_count"] += 1

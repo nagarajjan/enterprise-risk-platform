@@ -192,6 +192,7 @@ export default function InternalRiskTab({ onRefresh }: InternalRiskTabProps) {
                 <th>Login Anomalies</th>
                 <th>Access Violations</th>
                 <th>Exfil Triggers</th>
+                <th>Relative Sales (Same Address)</th>
                 <th>Sys Error Rate</th>
                 <th>Risk Index</th>
                 <th>Risk Tier</th>
@@ -211,6 +212,13 @@ export default function InternalRiskTab({ onRefresh }: InternalRiskTabProps) {
                     )}
                   </td>
                   <td>{emp.exfiltration_triggers_count}</td>
+                  <td>
+                    {emp.relative_sales_same_address_count > 0 ? (
+                      <span style={{ color: "var(--risk-medium)", fontWeight: 600 }}>{emp.relative_sales_same_address_count} sales</span>
+                    ) : (
+                      <span style={{ color: "var(--text-low)" }}>0</span>
+                    )}
+                  </td>
                   <td>{(emp.operational_errors_rate * 100).toFixed(1)}%</td>
                   <td style={{ fontWeight: 700, color: emp.risk_score >= 70 ? "var(--risk-high)" : emp.risk_score >= 35 ? "var(--risk-medium)" : "var(--risk-low)" }}>{emp.risk_score.toFixed(1)}</td>
                   <td>
@@ -300,6 +308,7 @@ export default function InternalRiskTab({ onRefresh }: InternalRiskTabProps) {
                   <option value="login_anomalies_count">login_anomalies_count</option>
                   <option value="access_violations_count">access_violations_count</option>
                   <option value="exfiltration_triggers_count">exfiltration_triggers_count</option>
+                  <option value="relative_sales_same_address_count">relative_sales_same_address_count</option>
                 </select>
               </div>
 
